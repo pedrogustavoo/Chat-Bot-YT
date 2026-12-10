@@ -54,6 +54,14 @@ source .venv/bin/activate
 
 ### 3. Instale as dependências
 
+Se necessário, atualize o pip (opcional):
+
+```bash
+python -m pip install --upgrade pip
+```
+
+Instale as dependências do projeto:
+
 ```bash
 python -m pip install -r requirements.txt
 ```
@@ -76,7 +84,7 @@ A partir da pasta do projeto:
 python chatbot.py
 ```
 
-Digite sua mensagem quando aparecer `Digite:`. Para encerrar o programa, pressione `Ctrl+C`.
+Digite sua mensagem quando aparecer `Você:`. Para encerrar o programa, digite `sair`. Mensagens vazias são ignoradas.
 
 ## Estrutura do projeto
 
@@ -86,7 +94,7 @@ Chat-Bot-YT/
 ├── historico.py      # Leitura e gravação das mensagens
 ├── historico.json    # Gerado automaticamente durante a conversa
 ├── requirements.txt # Dependências externas do Python
-├── .gitignore        # Exclui o ambiente virtual e o histórico pessoal
+├── LICENSE          # Licença do projeto
 └── README.md         # Documentação do projeto
 ```
 
@@ -97,6 +105,7 @@ Chat-Bot-YT/
 3. A função `chat()` envia a personalidade, o histórico completo e a mensagem atual ao modelo `llama3.2`.
 4. A resposta é exibida no terminal.
 5. As mensagens do usuário e do assistente são salvas no arquivo JSON.
+6. O processo se repete até que o usuário digite `sair`.
 
 ## Personalizando o chatbot
 
@@ -115,13 +124,21 @@ Para trocar de modelo, altere o parâmetro `model` da função `chat()` e baixe 
 
 O histórico é salvo em texto simples no arquivo `historico.json`, criado automaticamente após a primeira resposta. Para começar uma nova conversa sem memória anterior, encerre o chatbot e exclua esse arquivo antes de executar o programa novamente.
 
-O histórico não deve ser publicado no GitHub. O `.gitignore` já o exclui por padrão, assim como o ambiente virtual.
+O histórico não deve ser publicado no GitHub. Para evitar o envio de conversas pessoais e arquivos desnecessários, crie um arquivo `.gitignore` na raiz do projeto com o seguinte conteúdo:
+
+```gitignore
+.venv/
+__pycache__/
+historico.json
+*.pyc
+```
 
 ## Limitações
 
 - O histórico completo é reenviado a cada mensagem, sem controle do tamanho do contexto.
 - O chatbot depende do serviço local do Ollama e do modelo instalado.
 - A versão atual utiliza o terminal e não possui interface gráfica.
+- Erros de conexão com o Ollama não são tratados pelo chatbot.
 
 ## Autor
 
